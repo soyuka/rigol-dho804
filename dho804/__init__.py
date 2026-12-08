@@ -1,4 +1,4 @@
 from .scope import Scope
-from .transport import LanTransport, UsbtmcTransport
+from .transport import LanTransport
 
-__all__ = ["Scope", "LanTransport", "UsbtmcTransport"]
+__all__ = ["Scope", "LanTransport"]

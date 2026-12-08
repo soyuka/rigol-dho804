@@ -3,7 +3,7 @@ import os
 import numpy as np
 import pytest
 
-from dho804 import LanTransport, Scope, UsbtmcTransport
+from dho804 import LanTransport, Scope
 from dho804.scope import volts_from
 from fakes import FakeTransport
 
@@ -125,7 +125,7 @@ def test_truncated_always_raises():
         s.raw_bytes(1)
 
 
-def test_timeout_clears_and_retries():
+def test_timeout_reconnects_and_retries():
     calls = {"n": 0}
     s, t, h = make(n=4)
 
@@ -139,7 +139,7 @@ def test_timeout_clears_and_retries():
     t.handler = handler
     arr, _ = s.raw_bytes(1)
     assert arr.tolist() == [0, 1, 2, 3]
-    assert t.cleared == 1
+    assert t.resets == 1
 
 
 def test_timeout_reraised_on_last_try():
@@ -147,7 +147,7 @@ def test_timeout_reraised_on_last_try():
     t.handler = lambda cmd: TimeoutError() if cmd == ":WAV:DATA?" else h(cmd)
     with pytest.raises(TimeoutError):
         s.raw_bytes(1)
-    assert t.cleared == 4
+    assert t.resets == 4
 
 
 def test_volts_known_preamble():
@@ -188,21 +188,10 @@ def test_screenshot():
     assert s.screenshot() == b"\x89PNG"
 
 
-def test_auto_uses_usb_only_when_asked_and_present():
-    s = Scope.auto(prefer_usb=True, exists=lambda p: p == "/dev/usbtmc0")
-    assert isinstance(s.transport, UsbtmcTransport)
-
-
-def test_auto_lan_when_absent_or_not_preferred():
-    s = Scope.auto(host="1.2.3.4", exists=lambda p: False)
+def test_connect_uses_lan():
+    s = Scope.connect("1.2.3.4")
     assert isinstance(s.transport, LanTransport) and s.transport.host == "1.2.3.4"
-    s = Scope.auto(exists=lambda p: True)
-    assert isinstance(s.transport, LanTransport)
-
-
-def test_chunk_defaults_by_transport():
-    assert Scope(UsbtmcTransport()).chunk == 100000
-    assert Scope(LanTransport()).chunk == 250000
+    assert s.chunk == 250000
 
 
 def test_mdep_cmd():

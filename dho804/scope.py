@@ -1,15 +1,11 @@
 from __future__ import annotations
 
-import os
 import time
 from collections.abc import Callable
 
 import numpy as np
 
-from .transport import LanTransport, Transport, UsbtmcTransport
-
-USBTMC_PATH = "/dev/usbtmc0"
-
+from .transport import LanTransport, Transport
 
 def mdep_cmd(n: int) -> str:
     # the scope rejects :ACQ:MDEP 5000000 (error -222): it wants 5M / 500k
@@ -36,15 +32,8 @@ class Scope:
         self._clock = clock
 
     @classmethod
-    def auto(
-        cls,
-        host: str = "192.168.100.2",
-        prefer_usb: bool = False,
-        exists: Callable[[str], bool] = os.path.exists,
-    ) -> Scope:
-        if prefer_usb and exists(USBTMC_PATH):
-            return cls(UsbtmcTransport(USBTMC_PATH))
-        return cls(LanTransport(host))
+    def connect(cls, host: str = "192.168.100.2", port: int = 5555) -> Scope:
+        return cls(LanTransport(host, port))
 
     def w(self, cmd: str) -> None:
         self.transport.write(cmd)
@@ -122,10 +111,8 @@ class Scope:
                 # truncated chunk with no visible error (CH1 at 4.75M points, 2026-11-17)
                 self.w(":WAV:STAR 1")
             except TimeoutError:
-                # usbtmc loses a read now and then (2026-11-13): clear, then read the chunk again
-                clear = getattr(self.transport, "clear", None)
-                if clear is not None:
-                    clear()
+                # the rest of a timed-out block may still arrive on the socket: reconnect before re-reading
+                self.transport.reset()
                 if k == tries - 1:
                     raise
         raise OSError(f"chunk {s0}-{s1} still truncated after {tries} tries")

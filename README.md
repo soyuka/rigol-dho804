@@ -1,6 +1,6 @@
 # rigol-dho804
 
-Drive a Rigol DHO804 oscilloscope from Python over LAN (or USBTMC), with the SCPI quirks we hit already worked around.
+Drive a Rigol DHO804 oscilloscope from Python over LAN, with the SCPI quirks we hit already worked around.
 
 ![The DHO804 on the passenger seat, probing the car nav](docs/img/dho804-in-car.jpg)
 
@@ -10,13 +10,13 @@ python3 -m venv .venv && .venv/bin/pip install -e .
 .venv/bin/python -m dho804 grab 1 2 3 -o capture.npz
 ```
 
-The scope is expected at `192.168.100.2:5555` (static IP, raw SCPI socket), `--host` to change it, `--usb` for `/dev/usbtmc0`.
+The scope is expected at `192.168.100.2:5555` (static IP, raw SCPI socket), `--host` to change it. LAN only: USB (usbtmc) froze the scope, see the notes.
 
 ```python
 from dho804 import Scope
 from dho804.presets import can_bus
 
-scope = Scope.auto()
+scope = Scope.connect()
 can_bus(scope)
 scope.single()
 scope.wait_acquired()
@@ -28,7 +28,7 @@ print(scope.error())
 
 ## Notes
 
-[`NOTES.md`](NOTES.md) is the useful part: LAN and USB setup, every SCPI quirk observed on firmware 00.01.05.00.02 (RAW data on the wrong channel when CH1 is off, `*OPC?` stuck at 0, memory depth vs enabled channels, 16 KiB USB reads), timing accuracy, measurement lessons and what the scope was used for. The longest story is [recording a 2006 car nav boot animation with it](https://soyuka.me/recording-a-2006-car-nav-boot-animation-with-an-oscilloscope/).
+[`NOTES.md`](NOTES.md) is the useful part: LAN setup, why not USB, every SCPI quirk observed on firmware 00.01.05.00.02 (RAW data on the wrong channel when CH1 is off, `*OPC?` stuck at 0, memory depth vs enabled channels), timing accuracy, measurement lessons and what the scope was used for. The longest story is [recording a 2006 car nav boot animation with it](https://soyuka.me/recording-a-2006-car-nav-boot-animation-with-an-oscilloscope/).
 
 ## Rigol documents
 

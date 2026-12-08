@@ -11,7 +11,7 @@ Everything here was observed on our own DHO804 unless marked **[unverified]**. D
 
 ## Connecting
 
-### LAN (preferred)
+### LAN (the only transport we use)
 
 - Scope: static `192.168.100.2/24`, set in Utility → I/O → LAN with DHCP and Auto IP off. Without a DHCP server and with DHCP on, it stays "disconnected".
 - Raw SCPI socket on TCP **5555**, one command per line, `\n` terminated.
@@ -19,7 +19,10 @@ Everything here was observed on our own DHO804 unless marked **[unverified]**. D
 - The r8152 dongle sometimes wedges (`fail -110`), toggling `authorized` timed out, only replugging it fixed it.
 - Throughput ~2.6 MB/s: 5 Mpts on one channel in ~1.9 s, 3 × 5 Mpts in ~6 s, 1 Mpts in ~0.4 s.
 
-### USB (USBTMC)
+### USB (USBTMC): don't
+
+Kept for the record, the lib dropped it.
+
 
 - `/dev/usbtmc0`. udev rule: `SUBSYSTEM=="usbmisc", ATTRS{idVendor}=="1ab1", MODE="0660", TAG+="uaccess"`.
 - **Read at most 16 KiB per `read()`.** 1 MiB reads blocked usbtmc and then crashed the scope (2026-10-28).

@@ -6,23 +6,15 @@ from collections.abc import Sequence
 import numpy as np
 
 from .scope import Scope
-from .transport import LanTransport, UsbtmcTransport
 
 
 def open_scope(args: argparse.Namespace) -> Scope:
-    if args.lan:
-        return Scope(LanTransport(args.host))
-    if args.usb:
-        return Scope(UsbtmcTransport())
-    return Scope.auto(host=args.host)
+    return Scope.connect(args.host)
 
 
 def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--host", default="192.168.100.2")
-    g = common.add_mutually_exclusive_group()
-    g.add_argument("--lan", action="store_true")
-    g.add_argument("--usb", action="store_true")
     p = argparse.ArgumentParser(prog="dho804")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("idn", parents=[common])

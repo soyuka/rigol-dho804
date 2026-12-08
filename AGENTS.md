@@ -4,7 +4,7 @@ Python lib `dho804` and field notes for a Rigol DHO804 oscilloscope. Public repo
 
 ## Layout
 
-- `dho804/transport.py`: `LanTransport` (raw SCPI socket, TCP 5555), `UsbtmcTransport` (`/dev/usbtmc0`, 16 KiB reads), IEEE 488.2 block parsing.
+- `dho804/transport.py`: `LanTransport` (raw SCPI socket, TCP 5555, IEEE 488.2 blocks, `reset()` reconnects after a timeout).
 - `dho804/scope.py`: `Scope` (chunked RAW reads with retries, `single`, `wait_acquired`, `timebase`, `set_mdep`, `volts`), `mdep_cmd`, `volts_from`.
 - `dho804/presets.py`: channel/trigger setups (`can_bus`, `rgb_video`).
 - `dho804/__main__.py`: CLI `python -m dho804 idn|err|grab|png`.
@@ -26,7 +26,7 @@ Grep the programming guide with `pdftotext -layout docs/rigol/DHO800900_Programm
 - Every quirk in the code carries a one-line comment with the date it was observed. Nothing else is commented.
 - A new fact goes to `NOTES.md` only when observed on the scope (command + real reply). Otherwise mark it **[unverified]**. When the scope disagrees with the programming guide, write both.
 - Every SCPI change comes with a test against the fakes asserting the exact command sequence written.
-- Prefer LAN: USB froze the scope on 2026-11-13. Keep all 4 channels on before a RAW read. Read `:SYST:ERR?` after settings.
+- LAN only, never USB: usbtmc lost reads then froze the scope (2026-11-13). Don't add a USB transport back. Keep all 4 channels on before a RAW read. Read `:SYST:ERR?` after settings.
 - The firmware zip is too big for git (105 MB): it lives in a GitHub release, only its release notes are committed.
 
 ## Users of the lib
