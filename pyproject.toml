@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dho804"
+version = "0.1.0"
+description = "Rigol DHO804 oscilloscope access over LAN and USBTMC"
+requires-python = ">=3.12"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["dho804"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

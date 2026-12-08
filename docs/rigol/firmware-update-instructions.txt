@@ -1,0 +1,49 @@
+This document provides instructions for updating the RIGOL DHO800 and DHO900 series digital oscilloscopes.
+ 
+
+[Notices]
+    - Before updating, please review the Release Notes for details about the firmware update. 
+
+    - Please make sure your USB drive can be read correctly. This series requires a USB flash drive formatted in FAT32.
+
+    - Please do not turn off the power or remove the USB drive during the update, as this may cause the instrument to malfunction.
+
+ 
+[Updating Procedure]
+    1. Copy the unzipped update GEL file to the root directory of the USB drive. Please do not rename the file.
+
+    2. Keep the instrument powered on, then insert the USB drive into the USB port (next to the Power button).
+
+    3. Tap the "R" icon on the lower-left corner of the screen. In the menu, select Storage -> Upgrade, click the file path, choose the update GEL file from the USB drive, and press OK. Then press Upgrade to begin.
+
+    4. The update status will be shown on the screen of the instrument.
+
+    5. After updating has been completed, the instrument will restart automatically.
+
+    6. Verify that the firmware version has been updated by tapping the "R" icon then selecting Utility -> About.
+
+    7. Perform the self-calibration operation. Make sure that the instrument has been warmed up or has been operating for more than 30 minutes before the self-calibration.
+        a. Disconnect all input channels.
+        b. Tap the "R" icon then select Utility-> SelfCal, then click Start to perform the self-calibration.
+        c. This process may take some time. Please be patient. A notice will show up on the screen when it's successfully done.
+        d. After the calibration has been completed, restart the instrument.
+
+
+[Troubleshooting]
+    - If the instrument failed to read the update file from the USB drive,
+      please try to replace the USB drive.
+
+    - If the problem continues, 
+      please try downloading the update file again and repeat the above steps.
+
+    - If the problem still persists after performing the above two operations,
+      please contact your regional support team for assistance.
+
+· Africa, Middle East & Southern Asia: info.in@rigol.com
+· Canada & the US: help@rigol.com
+· China: info.cn@rigol.com
+· Europe: info-europe@rigol.com
+· Japan: info.jp@rigol.com
+· Korea: info.kr@rigol.com
+· South America: info.br@rigol.com
+· All Other Regions: info.int@rigol.com

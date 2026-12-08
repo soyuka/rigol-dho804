@@ -1,0 +1,121 @@
+[Models Supported] RIGOL DHO800 and DHO900 series oscilloscopes
+[Latest Revision Date] 19 May 2026
+
+[Current Release]
+v00.01.05.00.02 2026/05/19
+    - Fixed the issue that waveforms failed to refresh under large time base settings when capturing time-lapse signals.
+    - Fixed the issue where FFT peak search results were partially obscured and the peak count could not be adjusted via the knob.
+    - Fixed the issue where slight key presses triggered repeated unintended operations.
+    - Fixed the issue where pattern triggering failed on digital channels.
+
+[Previous Releases]
+v00.01.05.00.01 2026/01/20
+    - Optimized Bode plot curve rendering.
+    - Fixed the issue where cursors could not be set in FFT mode.
+
+
+v00.01.05.00.00 2025/11/25
+    - Added support for user-defined probe ratios.
+    - Optimized AFG frequency display and added highlighting functionality.
+    - Added the feature of "Move Scale".
+    - Added peak detection option for waveform export.
+    - Added support for displaying MATH waveforms in the main display area.
+    - Added screenshot preview navigation functionality (left/right switching).
+    - Added export functionality for logic analyzer (LA) waveform memory data.
+    - Added support for saving images in multiple formats.
+    - Fixed an intermittent issue where certain horizontal measurement items failed to produce results.
+    - Fixed the issue where the UI did not synchronize after setting probe ratio units via SCPI.
+    - Fixed the issue where prolonged use of Zoom mode caused system reboot.
+
+
+v00.01.04.00.02 2024/11/01
+    - Fixed the issue where no waveform was displayed when the instrument had not been calibrated.
+
+
+v00.01.04.00.01 2024/10/15
+    - Fixed the issue where no waveform was displayed in Roll mode when XY mode was enabled.
+    - Fixed the issue where no waveform was displayed in XY mode after executing Default settings.
+    - Fixed incorrect trigger and decode threshold values when vertical unit was set to V with probe ratio applied.
+    - Fixed inconsistent menu label sizes after AUTO operation.
+    - Fixed the issue where MATH cursor scaling did not update after setting probe ratio to V/A.
+    - Fixed waveform disappearance issues.
+    - Fixed the issue where measurement statistics were calculated only once at 50 ms time base.
+    - Fixed system crash when modifying all measurement sources under extended (zoomed) time base.
+    - Fixed ineffective screen grid configuration.
+    - Fixed incomplete waveform display when entering slow sweep mode from XY mode.
+    - Fixed system crash after enabling all measurements and performing Default in slow sweep mode.
+    - Fixed abnormal horizontal offset when switching from Roll to slow sweep mode at 200 ms time base.
+    - Fixed waveform not refreshing when switching channels in slow sweep mode.
+    - Fixed incorrect color display of options in “Source” and “Modify All Measurement Sources”.
+    - Fixed the issue where channels were not automatically enabled when modifying all measurement sources.
+    - Fixed waveform not refreshing after repeated Run/Stop operations in slow sweep mode.
+    - Improved self-calibration pass rate.
+    - Added build time, WPU, and SPU.A information to *IDN? query in engineering mode.
+
+
+v00.01.04.00.00 2024/09/13
+    - Fixed the issue where MATH vertical scale was non-integer and offset was not zero.
+    - Fixed the issue where FFT units were labeled as dBm/dBV but only dBV was displayed.
+    - Added support for new model DHO824.
+    - Added 50M memory depth option for DHO824.
+    - Fixed incorrect probe ratio unit display when vertical unit was set to A (should display as V/A).
+    - Fixed the issue where XY mode could not be enabled.
+    - Fixed waveform display issues on models other than DHO824.
+
+
+v00.01.03.00.04 2024/07/11
+    - Fixed the issue where vertical scale adjustment became unavailable.
+    - Fixed the issue where remote command returned empty data when exporting waveform in CSV format after MATH filtering.
+    - Added 5M memory depth option for DHO800 series.
+    - Fixed the issue where CH4 trigger status was not retained when recalling previous settings.
+    - Added screen brightness adjustment.
+    - Fixed AUTO operation failure when using built-in calibration square wave under ≥2× probe setting.
+    - Fixed glitch disappearance when adjusting time base during waveform playback.
+    - Added support for modifying measurement items after enabling the measurement module.
+    - Added SMB network storage support.
+    - Fixed SPI decoding failure on digital channels.
+    - Fixed incorrect tracking of AX/BX cursors when changing time base.
+    - Fixed unstable triggering of 2 Hz triangle wave at 100 ms time base in non-roll mode.
+    - Fixed resolution mismatch between WebControl and instrument display.
+    - Added fast power-on and power-off functionality.
+    - Fixed video trigger malfunction.
+    - Fixed RS232 trigger failure at low baud rates.
+    - Fixed multilingual translation errors.
+
+
+v00.01.02.00.02 2023/12/28
+    - Optimized self-calibration.
+    - Fixed the issue where window transparency setting could not be restored.
+    - Fixed the issue where logic analyzer (LA) labels were not displayed after configuration.
+    - Added OPT_AUTO option bundle for DHO800 series.
+    - Updated License module; legacy option generation became invalid and required new DLL/EXE tools for option and key generation.
+
+
+v00.01.02.00.01 2023/12/05
+    - Optimized self-calibration.
+    - Fixed square wave edge jitter below 31 kHz.
+
+
+v00.01.02.00.00 2023/11/02
+    - Optimized self-calibration.
+    - Fixed UltraLab connection failure during startup.
+    - Fixed failure to save waveform in *.wfm format.
+    - Added equivalent configuration for education models.
+    - Fixed touchscreen unresponsiveness during startup.
+
+
+v00.01.01.00.02 2023/09/12
+    - Optimized self-calibration.
+    - Updated help documentation.
+
+
+v00.01.01.00.01 2023/08/10
+    - Removed all time-related display elements from the instrument.
+    - Added support for configuring AC coupling via the wiring diagram in the vertical interface.
+    - Updated the Chinese UI by renaming "Zoom" to "延迟扫描".
+    - Adjusted the upper-right menu order, placing Measurement before Default.
+    - Removed the dedicated probe ratio interface and integrated it into the vertical menu.
+
+
+v00.01.00.00.19 2023/07/24
+    - Initial release.
